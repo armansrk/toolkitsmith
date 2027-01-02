@@ -104,6 +104,7 @@ export function renderHome({ lang = EN, strings, tools, categories, GUIDES, site
   });
   const catalogCountAll = fill(H.catalogCountAll, { n, c });
   const catalogHtml = localized ? staticCatalog({ strings, tools, categories, lang }) : '';
+  const demoTool = tools.some((t) => t.slug === 'case-converter') ? 'case-converter' : 'word-counter';
 
   return `<!doctype html>
 <html lang="${lang.htmlLang}"${localized ? ` dir="${lang.dir}"` : ''}>
@@ -188,16 +189,28 @@ ${jsonLd(homeSiteGraph({ site, strings, lang, toolCount: n }))}
         </div>
       </div>
 
-      <div class="wb-art" aria-hidden="true">
-        <span class="wb-ring r2"></span>
-        <span class="wb-ring"></span>
-        <div class="wb-disc">
-          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg>
+      <div class="wb-stage">
+        <div class="wb-frame" data-demo>
+          <div class="wb-demo-head">
+            <span class="wb-demo-kicker">Live demo · runs in your browser</span>
+            <a class="wb-demo-link" href="${p}tools/${demoTool}/">Open full tool →</a>
+          </div>
+          <div class="wb-demo-modes" role="group" aria-label="Conversion mode">
+            <button class="wb-demo-mode" type="button" data-mode="upper" aria-pressed="true">UPPERCASE</button>
+            <button class="wb-demo-mode" type="button" data-mode="lower" aria-pressed="false">lowercase</button>
+            <button class="wb-demo-mode" type="button" data-mode="base64" aria-pressed="false">Base64</button>
+          </div>
+          <label class="wb-demo-label" for="wb-demo-input">Type anything — the output updates as you type</label>
+          <textarea id="wb-demo-input" class="wb-demo-input" rows="2" spellcheck="false" autocomplete="off" maxlength="300">hello from ToolkitSmith</textarea>
+          <div class="wb-demo-out">
+            <div class="wb-demo-out-top">
+              <span class="wb-demo-label">Output</span>
+              <button class="tn-btn ghost wb-demo-copy" type="button" data-demo-copy>Copy</button>
+            </div>
+            <output id="wb-demo-output" class="wb-demo-output" for="wb-demo-input" aria-live="polite">HELLO FROM TOOLKITSMITH</output>
+          </div>
+          <p class="wb-demo-note">No upload, no sign-up — every ToolkitSmith tool works the same way.</p>
         </div>
-        <span class="wb-tag t1"><i></i>${esc(H.heroTags[0])}</span>
-        <span class="wb-tag t2"><i></i>${esc(H.heroTags[1])}</span>
-        <span class="wb-tag t3"><i></i>${esc(H.heroTags[2])}</span>
-        <span class="wb-tag t4"><i></i>${esc(H.heroTags[3])}</span>
       </div>
     </div>
 
@@ -312,9 +325,6 @@ ${jsonLd(homeSiteGraph({ site, strings, lang, toolCount: n }))}
   </div>
 </footer>
 
-<script src="${a}assets/vendor/gsap.min.js" defer></script>
-<script src="${a}assets/vendor/ScrollTrigger.min.js" defer></script>
-<script src="${a}assets/vendor/lenis.min.js" defer></script>
 <script src="${a}assets/js/tools-data.js" defer></script>\n${localized ? '' : DATA_SCRIPTS.map((f) => `<script src="${a}assets/js/${f}" defer></script>`).join('\n')}
 <script src="${a}assets/js/core.js" defer></script>
 <script src="${a}assets/js/config.js" defer></script>
