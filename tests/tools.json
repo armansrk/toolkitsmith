@@ -2079,6 +2079,78 @@
     "page": "tools/port-checker/index.html"
   },
   {
+    "slug": "break-even-calculator",
+    "name": "Break-Even Calculator",
+    "category": "biz",
+    "categoryName": "Business Tools",
+    "engine": "breakEvenCalculator",
+    "params": {},
+    "page": "tools/break-even-calculator/index.html"
+  },
+  {
+    "slug": "profit-loss-calculator",
+    "name": "Profit & Loss Calculator",
+    "category": "biz",
+    "categoryName": "Business Tools",
+    "engine": "profitLossCalculator",
+    "params": {},
+    "page": "tools/profit-loss-calculator/index.html"
+  },
+  {
+    "slug": "quote-total-calculator",
+    "name": "Quote Total Calculator",
+    "category": "biz",
+    "categoryName": "Business Tools",
+    "engine": "quoteTotalCalculator",
+    "params": {},
+    "page": "tools/quote-total-calculator/index.html"
+  },
+  {
+    "slug": "employee-cost-calculator",
+    "name": "Employee Cost Calculator",
+    "category": "biz",
+    "categoryName": "Business Tools",
+    "engine": "employeeCostCalculator",
+    "params": {},
+    "page": "tools/employee-cost-calculator/index.html"
+  },
+  {
+    "slug": "freelance-hourly-rate",
+    "name": "Freelance Hourly Rate Calculator",
+    "category": "biz",
+    "categoryName": "Business Tools",
+    "engine": "freelanceRateCalculator",
+    "params": {},
+    "page": "tools/freelance-hourly-rate/index.html"
+  },
+  {
+    "slug": "mrr-calculator",
+    "name": "MRR Calculator",
+    "category": "biz",
+    "categoryName": "Business Tools",
+    "engine": "mrrCalculator",
+    "params": {},
+    "page": "tools/mrr-calculator/index.html"
+  },
+  {
+    "slug": "business-days-calculator",
+    "name": "Business Days Calculator",
+    "category": "biz",
+    "categoryName": "Business Tools",
+    "engine": "businessDaysCalculator",
+    "params": {},
+    "page": "tools/business-days-calculator/index.html"
+  },
+  {
+    "slug": "roi-calculator",
+    "name": "ROI Calculator",
+    "category": "biz",
+    "categoryName": "Business Tools",
+    "engine": "roiCalculator",
+    "params": {},
+    "page": "tools/roi-calculator/index.html"
+  },
+  {
     "slug": "recipe-scaler",
     "name": "Recipe Scaler",
     "category": "cooking",
@@ -2131,6 +2203,78 @@
     "engine": "doughHydration",
     "params": {},
     "page": "tools/dough-hydration-calculator/index.html"
+  },
+  {
+    "slug": "resistor-color-code",
+    "name": "Resistor Color Code Calculator",
+    "category": "elec",
+    "categoryName": "Electronics Tools",
+    "engine": "resistorColorCode",
+    "params": {},
+    "page": "tools/resistor-color-code/index.html"
+  },
+  {
+    "slug": "ohms-law-calculator",
+    "name": "Ohm's Law Calculator",
+    "category": "elec",
+    "categoryName": "Electronics Tools",
+    "engine": "ohmsLawCalculator",
+    "params": {},
+    "page": "tools/ohms-law-calculator/index.html"
+  },
+  {
+    "slug": "voltage-divider-calculator",
+    "name": "Voltage Divider Calculator",
+    "category": "elec",
+    "categoryName": "Electronics Tools",
+    "engine": "voltageDividerCalculator",
+    "params": {},
+    "page": "tools/voltage-divider-calculator/index.html"
+  },
+  {
+    "slug": "led-resistor-calculator",
+    "name": "LED Resistor Calculator",
+    "category": "elec",
+    "categoryName": "Electronics Tools",
+    "engine": "ledResistorCalculator",
+    "params": {},
+    "page": "tools/led-resistor-calculator/index.html"
+  },
+  {
+    "slug": "parallel-resistor-calculator",
+    "name": "Parallel Resistor Calculator",
+    "category": "elec",
+    "categoryName": "Electronics Tools",
+    "engine": "parallelResistorCalculator",
+    "params": {},
+    "page": "tools/parallel-resistor-calculator/index.html"
+  },
+  {
+    "slug": "capacitor-code-decoder",
+    "name": "Capacitor Code Decoder",
+    "category": "elec",
+    "categoryName": "Electronics Tools",
+    "engine": "capacitorCodeDecoder",
+    "params": {},
+    "page": "tools/capacitor-code-decoder/index.html"
+  },
+  {
+    "slug": "awg-wire-gauge-calculator",
+    "name": "AWG Wire Gauge Calculator",
+    "category": "elec",
+    "categoryName": "Electronics Tools",
+    "engine": "awgWireGaugeCalculator",
+    "params": {},
+    "page": "tools/awg-wire-gauge-calculator/index.html"
+  },
+  {
+    "slug": "pcb-trace-width-calculator",
+    "name": "PCB Trace Width Calculator",
+    "category": "elec",
+    "categoryName": "Electronics Tools",
+    "engine": "pcbTraceWidthCalculator",
+    "params": {},
+    "page": "tools/pcb-trace-width-calculator/index.html"
   },
   {
     "slug": "inflation-calculator",
@@ -2311,5 +2455,68 @@
     "engine": "flooringCalc",
     "params": {},
     "page": "tools/flooring-calculator/index.html"
+  },
+  {
+    "slug": "time-zone-meeting-planner",
+    "name": "Time Zone Meeting Planner",
+    "category": "travel",
+    "categoryName": "Travel Tools",
+    "engine": "timeZoneMeetingPlanner",
+    "params": {},
+    "page": "tools/time-zone-meeting-planner/index.html"
+  },
+  {
+    "slug": "flight-duration-calculator",
+    "name": "Flight Duration Calculator",
+    "category": "travel",
+    "categoryName": "Travel Tools",
+    "engine": "flightDurationCalculator",
+    "params": {},
+    "page": "tools/flight-duration-calculator/index.html"
+  },
+  {
+    "slug": "shoe-size-converter",
+    "name": "Shoe Size Converter",
+    "category": "travel",
+    "categoryName": "Travel Tools",
+    "engine": "shoeSizeConverter",
+    "params": {},
+    "page": "tools/shoe-size-converter/index.html"
+  },
+  {
+    "slug": "trip-budget-splitter",
+    "name": "Trip Budget Splitter",
+    "category": "travel",
+    "categoryName": "Travel Tools",
+    "engine": "tripBudgetSplitter",
+    "params": {},
+    "page": "tools/trip-budget-splitter/index.html"
+  },
+  {
+    "slug": "jet-lag-planner",
+    "name": "Jet Lag Planner",
+    "category": "travel",
+    "categoryName": "Travel Tools",
+    "engine": "jetLagPlanner",
+    "params": {},
+    "page": "tools/jet-lag-planner/index.html"
+  },
+  {
+    "slug": "travel-cost-per-day",
+    "name": "Travel Cost Per Day Calculator",
+    "category": "travel",
+    "categoryName": "Travel Tools",
+    "engine": "travelCostPerDay",
+    "params": {},
+    "page": "tools/travel-cost-per-day/index.html"
+  },
+  {
+    "slug": "travel-money-calculator",
+    "name": "Travel Money Calculator",
+    "category": "travel",
+    "categoryName": "Travel Tools",
+    "engine": "travelMoneyCalculator",
+    "params": {},
+    "page": "tools/travel-money-calculator/index.html"
   }
 ]

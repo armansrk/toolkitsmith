@@ -23,7 +23,8 @@ export const getLang = (code) => ALL_LANGS.find((l) => l.code === code) || null;
 export const CAT_SLUG = {
   pdf: 'pdf-tools', image: 'image-tools', text: 'text-tools', dev: 'developer-tools',
   convert: 'unit-converters', calc: 'calculators', web: 'web-seo-tools', gen: 'generators',
-  finance: 'finance-tools', health: 'health-fitness-tools', cooking: 'cooking-tools', home: 'home-diy-tools'
+  finance: 'finance-tools', health: 'health-fitness-tools', cooking: 'cooking-tools', home: 'home-diy-tools',
+  travel: 'travel-tools', elec: 'electronics-tools', biz: 'business-tools'
 };
 export const CAT_IDS = Object.keys(CAT_SLUG);
 

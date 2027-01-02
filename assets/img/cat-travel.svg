@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Travel Tools on ToolkitSmith">
+  <defs>
+    <radialGradient id="travel-g1" cx="16%" cy="8%" r="80%"><stop offset="0" stop-color="#2563EB" stop-opacity=".26"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></radialGradient>
+    <radialGradient id="travel-g2" cx="90%" cy="96%" r="74%"><stop offset="0" stop-color="#14B8A6" stop-opacity=".24"/><stop offset="1" stop-color="#14B8A6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="travel-glyph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#14B8A6"/></linearGradient>
+    <linearGradient id="travel-globe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DBEAFE"/><stop offset="1" stop-color="#CCFBF1"/></linearGradient>
+    <pattern id="travel-dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.15" fill="#0C1410" fill-opacity=".1"/></pattern>
+    <filter id="travel-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="52"/></filter>
+  </defs>
+  <rect width="1200" height="420" rx="26" fill="#F5F8FC"/>
+  <rect width="1200" height="420" rx="26" fill="url(#travel-dots)"/>
+  <g filter="url(#travel-blur)">
+    <circle cx="170" cy="40" r="200" fill="#2563EB" fill-opacity=".24"/>
+    <circle cx="1040" cy="400" r="210" fill="#14B8A6" fill-opacity=".2"/>
+  </g>
+  <rect width="1200" height="420" rx="26" fill="url(#travel-g1)"/>
+  <rect width="1200" height="420" rx="26" fill="url(#travel-g2)"/>
+  <rect x="1" y="1" width="1198" height="418" rx="25" fill="none" stroke="#0C1410" stroke-opacity=".08"/>
+  <g transform="translate(84 116)">
+    <rect width="84" height="84" rx="22" fill="url(#travel-glyph)"/>
+    <circle cx="42" cy="42" r="24" fill="none" stroke="#fff" stroke-width="5"/>
+    <ellipse cx="42" cy="42" rx="11" ry="24" fill="none" stroke="#fff" stroke-width="5"/>
+    <path d="M19 42h46M24 29h36M24 55h36" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="196" y="166" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing=".14em" fill="#2563EB">TRAVEL TOOLS</text>
+  <text x="196" y="250" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="64" font-weight="800" fill="#0C1410">Travel Tools</text>
+  <text x="196" y="296" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" fill="#3C4A42">Time zones, flights, shoe sizes, trip budgets, jet lag, daily costs and travel money.</text>
+  <g transform="translate(980 210)">
+    <circle r="132" fill="url(#travel-globe)" stroke="#2563EB" stroke-opacity=".35" stroke-width="3"/>
+    <ellipse rx="60" ry="132" fill="none" stroke="#2563EB" stroke-opacity=".28" stroke-width="3"/>
+    <ellipse rx="112" ry="46" fill="none" stroke="#2563EB" stroke-opacity=".22" stroke-width="3"/>
+    <path d="M-112 0h224M-84 -70h168M-84 70h168" fill="none" stroke="#2563EB" stroke-opacity=".22" stroke-width="3"/>
+    <path d="M-92 62 C-42 8 36 4 98 -58" fill="none" stroke="#14B8A6" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 14"/>
+    <g transform="translate(-92 62)">
+      <path d="M0 22c0-12 10-20 10-30a10 10 0 1 0-20 0c0 10 10 18 10 30z" fill="#2563EB"/>
+      <circle cy="-8" r="4" fill="#fff"/>
+    </g>
+    <g transform="translate(98 -58)">
+      <path d="M0 22c0-12 10-20 10-30a10 10 0 1 0-20 0c0 10 10 18 10 30z" fill="#14B8A6"/>
+      <circle cy="-8" r="4" fill="#fff"/>
+    </g>
+  </g>
+</svg>

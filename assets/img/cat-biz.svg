@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Business Tools on ToolkitSmith">
+  <defs>
+    <linearGradient id="bizGlowA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6E7D2"/>
+      <stop offset="0.55" stop-color="#F8EEDF"/>
+      <stop offset="1" stop-color="#F7F8F4"/>
+    </linearGradient>
+    <linearGradient id="bizAccentA" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#8A5A2B"/>
+      <stop offset="1" stop-color="#C98A4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="#F7F8F4"/>
+  <circle cx="1010" cy="70" r="230" fill="url(#bizGlowA)"/>
+  <circle cx="130" cy="380" r="160" fill="#F4EEE4"/>
+  <g opacity="0.5" stroke="#E5D8C4" stroke-width="2">
+    <path d="M80 330h1040M80 260h1040M80 190h1040M80 120h1040" stroke-dasharray="4 10"/>
+  </g>
+  <g transform="translate(760 108)">
+    <path d="M120 30v-8a26 26 0 0 1 26-26h70a26 26 0 0 1 26 26v8" fill="none" stroke="#8A5A2B" stroke-width="10" stroke-linecap="round"/>
+    <rect width="360" height="196" rx="22" fill="url(#bizAccentA)"/>
+    <path d="M0 72h360" stroke="#F6E7D2" stroke-width="5" opacity="0.5"/>
+    <rect x="156" y="58" width="48" height="32" rx="10" fill="#F6E7D2"/>
+    <rect x="172" y="68" width="16" height="12" rx="4" fill="#8A5A2B"/>
+    <path d="M44 168 L104 132 L152 148 L212 96 L272 114 L320 60" fill="none" stroke="#F6E7D2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="212" cy="96" r="10" fill="#F6E7D2"/>
+    <circle cx="320" cy="60" r="13" fill="#63B184"/>
+  </g>
+  <g transform="translate(96 128)">
+    <rect width="70" height="70" rx="18" fill="#8A5A2B" opacity="0.1"/>
+    <rect x="15" y="25" width="40" height="30" rx="7" fill="none" stroke="#8A5A2B" stroke-width="4"/>
+    <path d="M27 25v-5a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5" fill="none" stroke="#8A5A2B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M22 45l8-8 6 4 9-11" fill="none" stroke="#8A5A2B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="96" y="278" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="52" font-weight="700" fill="#2B2218">Business Tools</text>
+  <text x="96" y="326" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" fill="#5B4B3A">Break-even, profit and loss, quotes, payroll costs, rates, MRR, business days and ROI</text>
+</svg>

@@ -49,7 +49,7 @@ const enText = loadEnSource();
 
 const CAT_SLUG = Object.fromEntries(categories.map((c) => [c.id, c.slug || `${c.id}-tools`]));
 const catUrl = (id) => `${SITE}/categories/${CAT_SLUG[id]}/`;
-const NAV_LABELS = { pdf: 'PDF', image: 'Image', text: 'Text', dev: 'Developer', calc: 'Calculators', finance: 'Finance', health: 'Health', cooking: 'Cooking', home: 'Home' };
+const NAV_LABELS = { pdf: 'PDF', image: 'Image', text: 'Text', dev: 'Developer', calc: 'Calculators', finance: 'Finance', health: 'Health', cooking: 'Cooking', home: 'Home', travel: 'Travel', elec: 'Electronics', biz: 'Business' };
 const NAV_IDS = ['pdf', 'image', 'text', 'dev', 'calc', ...categories.map((c) => c.id).filter((id) => !['pdf', 'image', 'text', 'dev', 'calc', 'convert', 'web', 'gen'].includes(id))];
 const navLinks = (p) => NAV_IDS.filter((id) => CAT_SLUG[id]).map((id) => `<a href="${p}categories/${CAT_SLUG[id]}/index.html">${esc(NAV_LABELS[id] || catById[id].name)}</a>`).join('') + `<a href="${p}guides/index.html">Guides</a>`;
 

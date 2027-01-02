@@ -9,7 +9,7 @@ import { languageSwitcher, switcherTargets, hreflangTags } from './switcher.mjs'
 
 const HOME_JS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../assets/js');
 const DATA_SCRIPTS = fs.readdirSync(HOME_JS_DIR).filter((f) => /^data-.*\.js$/.test(f)).sort();
-const EXTRA_NAV = { finance: 'Finance', health: 'Health', cooking: 'Cooking', home: 'Home' };
+const EXTRA_NAV = { finance: 'Finance', health: 'Health', cooking: 'Cooking', home: 'Home', travel: 'Travel', elec: 'Electronics', biz: 'Business' };
 const CORE_NAV_IDS = ['pdf', 'image', 'text', 'dev', 'calc'];
 const LOCALIZED_CAT_IDS = ['pdf', 'image', 'text', 'dev', 'convert', 'calc', 'web', 'gen'];
 

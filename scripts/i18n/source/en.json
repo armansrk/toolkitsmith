@@ -120,7 +120,10 @@
       "finance": "Inflation, crypto P&L, RSI, position size",
       "health": "Water, sleep, heart rate, body fat, pace",
       "cooking": "Scale recipes, cups to grams, oven temps",
-      "home": "Paint, tile, concrete, wallpaper, flooring"
+      "home": "Paint, tile, concrete, wallpaper, flooring",
+      "travel": "Time zones, flights, shoe sizes, trip budgets",
+      "elec": "Resistor codes, Ohm's law, LEDs, AWG, PCB traces",
+      "biz": "Break-even, P&L, quotes, rates, MRR"
     },
     "categoryCount": "{n} tools",
     "privacyPill": "Zero uploads",
@@ -371,6 +374,87 @@
         [
           "Which Generator should I start with?",
           "Pick the most popular tool at the top of the list — or use search to jump straight to the task you need."
+        ]
+      ]
+    },
+    "travel": {
+      "name": "Travel Tools",
+      "blurb": "Plan trips across time zones and budgets without spreadsheets.",
+      "intro": "Travel maths is mostly arithmetic with a time zone in the middle: a flight that lands \"before\" it took off, a meeting that falls at 3 am for one attendee, a shared bill split five ways. These tools handle the offsets, the splits and the per-day costs in your browser, and each result lists the offset or rate it used.",
+      "faqs": [
+        [
+          "Are these travel tools really free?",
+          "Yes — every tool in Travel Tools is free, with no sign-up, no watermark and no limits."
+        ],
+        [
+          "Do these tools send my trip details anywhere?",
+          "No. Every tool runs inside your browser with JavaScript, so your dates, places and amounts never leave your device."
+        ],
+        [
+          "Do the time zone tools work offline?",
+          "Yes. Install ToolkitSmith as a PWA and the calculators keep working without internet, using the time zone data built into your browser."
+        ],
+        [
+          "How many travel tools are there?",
+          "There are 7 tools in this category: meeting time zone planner, flight duration, shoe size, trip budget splitter, jet lag planner, cost per day and travel money."
+        ],
+        [
+          "Are the time zone offsets up to date?",
+          "They come from your browser’s IANA time zone database, so they follow daylight-saving rules as your browser updates them."
+        ]
+      ]
+    },
+    "elec": {
+      "name": "Electronics Tools",
+      "blurb": "Resistor, circuit and PCB calculators for makers and engineers.",
+      "intro": "Electronics maths is small arithmetic with real consequences: a band read backwards, an LED without a current-limiting resistor, a trace too thin for the current. These calculators apply the standard formulas — Ohm’s law, E-series rounding, AWG and IPC-2221 — and show the intermediate numbers so you can check a value before you solder it.",
+      "faqs": [
+        [
+          "Are these electronics tools really free?",
+          "Yes — every tool in Electronics Tools is free, with no sign-up and no limits."
+        ],
+        [
+          "Do these tools upload my design data?",
+          "No. Every calculation runs in your browser, so your values never leave your device."
+        ],
+        [
+          "Do the calculators work offline?",
+          "Yes. Install ToolkitSmith as a PWA and the tools keep working without internet."
+        ],
+        [
+          "How many electronics tools are there?",
+          "There are 8 tools in this category: resistor colour code, Ohm’s law, voltage divider, LED resistor, series and parallel resistance, capacitor code, AWG wire gauge and PCB trace width."
+        ],
+        [
+          "Are the suggested component values standard?",
+          "Yes — results are rounded to the nearest E12 or E24 value where the tool offers it, and the exact ideal value is shown next to it."
+        ]
+      ]
+    },
+    "biz": {
+      "name": "Business Tools",
+      "blurb": "Pricing, profit and planning calculators for small businesses and freelancers.",
+      "intro": "Business numbers get used by other people — an invoice, a quote, a payroll budget — so the arithmetic has to hold up when someone checks the total. These tools cover break-even, profit and loss, quotes, employee cost, freelance rates, MRR and business days, and every result shows the working behind it.",
+      "faqs": [
+        [
+          "Are these business tools really free?",
+          "Yes — every tool in Business Tools is free, with no sign-up and no limits."
+        ],
+        [
+          "Do these tools store my figures?",
+          "No. Everything runs in your browser, so revenue, salaries and rates never leave your device."
+        ],
+        [
+          "Do the calculators work offline?",
+          "Yes. Install ToolkitSmith as a PWA and the tools keep working without internet."
+        ],
+        [
+          "How many business tools are there?",
+          "There are 8 tools in this category: break-even, profit and loss, quote total, employee cost, freelance hourly rate, MRR and ARR, business days and ROI."
+        ],
+        [
+          "Is this accounting or tax advice?",
+          "No. The tools are arithmetic with the formula shown; they do not replace an accountant or the tax rules where you operate."
         ]
       ]
     },

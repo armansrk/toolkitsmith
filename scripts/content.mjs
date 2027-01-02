@@ -103,6 +103,30 @@ export const CAT_COPY = {
     steps: ['Measure your room, wall or slab and enter the dimensions.', 'Pick the product coverage or unit size from the options (or type your own).', 'Read the quantity needed, including the waste allowance and the rounded-up pack count.'],
     tips: ['Add 10% for tiles and 10–15% for complex layouts with diagonals and lots of cuts.', 'Paint coverage on the tin is usually for one coat at ideal conditions — multiply by the number of coats and subtract doors and windows.', 'Round every estimate up to the next full pack; leftovers of the same batch are useful for touch-ups.'],
     cap: ['Shows the area, the waste allowance and the pack count separately so you can check each step.', 'Works in metric and imperial units where relevant.', 'No uploads, no account, works offline.']
+  },
+  travel: {
+    verb: 'plan',
+    unit: 'trips',
+    intro: 'Travel maths is mostly arithmetic with a time zone in the middle: a flight that lands "before" it took off, a meeting that is 3 am for one attendee, a shared bill split five ways, a pocket of foreign cash. These tools handle the offsets, the splits and the per-day costs in your browser, with the calculation shown.',
+    steps: ['Pick your cities or time zones, or enter the local departure and arrival times.', 'Add the amounts, people or budget lines your trip uses.', 'Read the result and the breakdown — the offset or exchange rate used is listed underneath.'],
+    tips: ['Cross-check a flight arrival by subtracting the offset difference from the elapsed time; a day lost or gained is the usual sign of a slipped date line.', 'When splitting a trip bill, settle in the fewest transfers rather than sending money back and forth.', 'For exchange costs, compare the effective rate after fees against the rate you started with.'],
+    cap: ['Time zone offsets come from your browser’s own IANA database via the Intl API.', 'All calculations stay on your device; nothing is sent to a server.', 'Works offline.']
+  },
+  elec: {
+    verb: 'calculate',
+    unit: 'resistors, wires and boards',
+    intro: 'Electronics maths is small arithmetic with real smoke potential: a resistor band read backwards, an LED without a current-limiting resistor, a trace too thin for the current it carries. These calculators apply the standard formulas (Ohm’s law, E-series rounding, AWG, IPC-2221) and print the steps so you can check a value before you solder it.',
+    steps: ['Choose the calculator and enter the two known values, or the colour bands or part code.', 'Pick the tolerance, E-series or copper weight where the tool needs one.', 'Read the result, the nearest standard part value and the power or current derived from it.'],
+    tips: ['Round to the next common resistor value and re-check the current with the real resistance, not the ideal one.', 'Keep at least 20% margin on power ratings, and remember a resistor’s rating drops as ambient temperature rises.', 'Double-check band order: read from the end with the gap, or from the gold or silver band.'],
+    cap: ['Uses standard published formulas and E-series tables, with the intermediate numbers shown.', 'No uploads, no accounts — every value stays in your browser.', 'Works offline.']
+  },
+  biz: {
+    verb: 'model',
+    unit: 'prices and plans',
+    intro: 'Business numbers get used by other people — an invoice, a quote, a payroll budget — so the arithmetic has to hold up when someone checks the total. These tools cover break-even, profit and loss, quotes and invoices, the true cost of an employee, freelance rates, MRR and business days, with each step of the sum laid out.',
+    steps: ['Enter your revenue, costs or rates in the units you actually use.', 'Choose the tax, discount or period options that apply.', 'Read the headline figure, then the breakdown that produced it.'],
+    tips: ['Break-even volume is fixed costs divided by contribution margin per unit — if the answer looks impossible, check which costs you entered as fixed.', 'Apply discounts before tax, and state on the quote which one you did.', 'For rates and salaries, work from annual figures and divide by the real billable hours, not the calendar ones.'],
+    cap: ['Formulas and intermediate numbers are shown so each total can be checked by hand.', 'Numbers stay on your device; nothing is stored or transmitted.', 'No sign-up, works offline.']
   }
 };
 

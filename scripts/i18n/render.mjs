@@ -260,19 +260,25 @@ ${locHeader({ lang, strings, kind: 'tool', slug: tool.slug })}
 </main>
 ${locFooter({ lang, strings, categories: { list: ctx.categories, total: toolCount } })}
 <script src="/assets/js/tools-data.js"></script>
+<script src="/assets/js/data-biz.js"></script>
 <script src="/assets/js/data-cooking.js"></script>
+<script src="/assets/js/data-elec.js"></script>
 <script src="/assets/js/data-finance.js"></script>
 <script src="/assets/js/data-health.js"></script>
 <script src="/assets/js/data-home.js"></script>
+<script src="/assets/js/data-travel.js"></script>
 <script src="/assets/js/core.js"></script>
 <script src="/assets/js/engines-calc.js"></script>
 <script src="/assets/js/engines-chart.js"></script>
+<script src="/assets/js/engines-biz.js"></script>
 <script src="/assets/js/engines-cooking.js"></script>
+<script src="/assets/js/engines-elec.js"></script>
 <script src="/assets/js/engines-dev.js"></script>
 <script src="/assets/js/engines-file.js"></script>
 <script src="/assets/js/engines-finance.js"></script>
 <script src="/assets/js/engines-health.js"></script>
 <script src="/assets/js/engines-home.js"></script>
+<script src="/assets/js/engines-travel.js"></script>
 <script src="/assets/js/engines-text.js"></script>
 <script src="/assets/js/engines-webgen.js"></script>
 <script src="/assets/js/config.js"></script>
