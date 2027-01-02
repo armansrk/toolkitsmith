@@ -166,12 +166,30 @@
   if (page === 'tool') {
     const host = document.getElementById('tool-mount');
     const slug = host?.dataset.tool;
+    if (host) {
+      const card = host.closest('.tn-tool-card');
+      if (card && !card.querySelector('.tn-tool-state')) {
+        const strip = document.createElement('p');
+        strip.className = 'tn-tool-state';
+        strip.dataset.state = 'idle';
+        strip.setAttribute('role', 'status');
+        strip.setAttribute('aria-live', 'polite');
+        strip.innerHTML = '<i aria-hidden="true"></i><span>Ready</span>';
+        const skel = document.createElement('div');
+        skel.className = 'tn-tool-skeleton';
+        skel.setAttribute('aria-hidden', 'true');
+        skel.innerHTML = '<span></span><span></span><span></span>';
+        card.dataset.state = 'idle';
+        card.insertBefore(strip, host);
+        card.insertBefore(skel, host);
+      }
+    }
     const tool = tools.find((t) => t.slug === slug);
     if (host && tool) {
       const engine = Nivra.engines[tool.engine];
       if (engine) {
         try { engine(host, tool.params || {}, tool); }
-        catch (err) { host.innerHTML = '<p class="tn-empty">This tool could not start. Try reloading the page.</p>'; console.error(err); }
+        catch (err) { host.innerHTML = '<p class="tn-empty">This tool could not start. Try reloading the page.</p>'; Nivra.toolState('error'); console.error(err); }
       } else {
         host.innerHTML = '<p class="tn-empty">This tool is not available offline yet.</p>';
       }

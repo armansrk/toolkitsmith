@@ -43,9 +43,24 @@
     return value.toFixed(value >= 10 ? 1 : 2) + ' ' + units[i];
   };
 
-  Nivra.copy = async function (text) {
+  function copyFeedback(btn, ok) {
+    if (!btn || !btn.classList) return;
+    if (btn.__copyLabel === undefined) btn.__copyLabel = btn.textContent;
+    btn.classList.toggle('is-copied', ok);
+    btn.classList.toggle('is-error', !ok);
+    btn.textContent = ok ? '✓ Copied' : 'Copy failed';
+    clearTimeout(btn.__copyTimer);
+    btn.__copyTimer = setTimeout(() => {
+      btn.classList.remove('is-copied', 'is-error');
+      btn.textContent = btn.__copyLabel || 'Copy';
+    }, 1600);
+  }
+
+  Nivra.copy = async function (text, btn) {
+    const target = btn || (document.activeElement && document.activeElement.tagName === 'BUTTON' ? document.activeElement : null);
     try {
       await navigator.clipboard.writeText(text);
+      copyFeedback(target, true);
       Nivra.toast('Copied to clipboard');
       return true;
     } catch (err) {
@@ -55,9 +70,13 @@
       ta.style.opacity = '0';
       document.body.append(ta);
       ta.select();
-      try { document.execCommand('copy'); Nivra.toast('Copied to clipboard'); } catch (e) { Nivra.toast('Copy failed — select the text manually'); }
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       ta.remove();
-      return false;
+      copyFeedback(target, ok);
+      if (ok) Nivra.toast('Copied to clipboard');
+      else Nivra.toast('Copy failed — select the text manually');
+      return ok;
     }
   };
 
@@ -72,6 +91,27 @@
     node.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => node.classList.remove('show'), 2400);
+  };
+
+  const TOOL_STATES = { idle: 'Ready', file: 'File selected', processing: 'Processing…', result: 'Result ready', error: 'Something went wrong' };
+  Nivra.toolState = function (state) {
+    const card = document.querySelector('.tn-tool-card');
+    if (!card) return;
+    card.dataset.state = state;
+    const strip = card.querySelector('.tn-tool-state');
+    if (strip) {
+      strip.dataset.state = state;
+      const label = strip.querySelector('span');
+      if (label) label.textContent = TOOL_STATES[state] || state;
+    }
+  };
+
+  Nivra.shake = function (el) {
+    if (!el || !el.classList) return;
+    el.classList.remove('is-shake');
+    void el.offsetWidth;
+    el.classList.add('is-shake');
+    setTimeout(() => el.classList.remove('is-shake'), 400);
   };
 
   Nivra.downloadBlob = function (blob, filename) {
@@ -286,7 +326,7 @@
       );
       return {
         node, el: out,
-        set(text) { out.value = text; },
+        set(text) { out.value = text; if (text) Nivra.toolState('result'); },
         get() { return out.value; }
       };
     },
@@ -295,18 +335,41 @@
       const label = h('span', { class: 'tn-drop-text', text: multiple ? 'Choose files or drop them here' : 'Choose a file or drop it here' });
       const privacy = h('span', { class: 'tn-drop-privacy', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Your file never leaves this device' });
       const drop = h('label', { class: 'tn-drop' }, input, h('span', { class: 'tn-drop-icon', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>' }), label, privacy);
-      const handle = (files) => {
+      const handle = async (files) => {
         if (!files || !files.length) return;
-        label.textContent = Array.from(files).map((f) => f.name).join(', ');
-        onFiles(Array.from(files));
+        const list = Array.from(files);
+        label.textContent = list.map((f) => f.name).join(', ');
+        drop.classList.remove('drag', 'is-error');
+        Nivra.toolState('file');
+        try {
+          const result = onFiles(list);
+          if (result && typeof result.then === 'function') {
+            Nivra.toolState('processing');
+            const out = await result;
+            if (out !== false) Nivra.toolState('result');
+          }
+        } catch (err) {
+          Nivra.toolState('error');
+          drop.classList.add('is-error');
+          Nivra.shake(drop);
+          Nivra.toast((err && err.message) || 'Could not read that file');
+        }
       };
       input.addEventListener('change', () => handle(input.files));
-      drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('drag'); });
-      drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
-      drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('drag'); handle(e.dataTransfer.files); });
+      let depth = 0;
+      drop.addEventListener('dragenter', (e) => { e.preventDefault(); depth++; drop.classList.add('drag'); });
+      drop.addEventListener('dragover', (e) => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'; });
+      drop.addEventListener('dragleave', () => { depth = Math.max(0, depth - 1); if (!depth) drop.classList.remove('drag'); });
+      drop.addEventListener('drop', (e) => {
+        e.preventDefault();
+        depth = 0;
+        drop.classList.remove('drag');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) handle(e.dataTransfer.files);
+      });
       return drop;
     },
     fileCard(name, blob, meta) {
+      Nivra.toolState('result');
       const url = URL.createObjectURL(blob);
       return h('div', { class: 'tn-file-card' },
         h('div', { class: 'tn-file-meta' }, h('strong', { text: name }), meta ? h('small', { text: meta }) : null),
@@ -314,4 +377,25 @@
       );
     }
   };
+
+  /* ---------- scroll reveal: opt-in from JS so content is never hidden without it ---------- */
+  (function reveal() {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const nodes = Array.from(document.querySelectorAll('.tn-panel, .tn-flow-step, .wb-sec-head, .wb-privacy, .wb-cat, .tn-cat, .tn-grid > .tn-card'));
+    if (!nodes.length) return;
+    nodes.forEach((el) => {
+      const siblings = el.parentElement ? Array.from(el.parentElement.children) : [el];
+      el.dataset.reveal = '';
+      el.style.setProperty('--reveal-i', String(Math.min(siblings.indexOf(el), 5)));
+    });
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+      }
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    nodes.forEach((el) => io.observe(el));
+  })();
+
+  window.addEventListener('dragover', (e) => { if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) e.preventDefault(); });
+  window.addEventListener('drop', (e) => { if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) e.preventDefault(); });
 })(window);
